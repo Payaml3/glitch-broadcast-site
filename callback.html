@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signed in | Glitch Broadcast Publisher</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111}a{color:#0a58ca}code{display:block;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:6px}button{margin-top:8px;padding:8px 14px}</style></head>
+<body>
+<h1>Glitch Broadcast Publisher</h1>
+<div id="out"><p>No sign-in code on this page.</p></div>
+<p><a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+// Shows the one-time TikTok authorization code so the owner can exchange it privately.
+// Nothing is sent anywhere: this page has no server and makes no requests.
+const q = new URLSearchParams(location.search), out = document.getElementById('out');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (q.get('error')) {
+  out.innerHTML = '<p>Sign-in was not completed: ' + esc(q.get('error_description') || q.get('error')) + '</p>';
+} else if (q.get('code')) {
+  out.innerHTML = '<p>Signed in. Copy this one-time code into the token step. It expires in a few minutes and works once. Do not share it in chat.</p><code id="c"></code><button id="b">Copy code</button>';
+  document.getElementById('c').textContent = q.get('code');
+  document.getElementById('b').onclick = () => navigator.clipboard.writeText(q.get('code')).then(() => b.textContent = 'Copied');
+  history.replaceState(null, '', location.pathname);
+}
+</script>
+</body></html>
